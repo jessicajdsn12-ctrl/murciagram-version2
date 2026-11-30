@@ -1,0 +1,624 @@
+/* =========================================================
+   MurciaGram · CSS3
+   Mobile-first: todo lo que está fuera de las media queries
+   es el diseño móvil (< 600px).
+   ========================================================= */
+
+/* ---------- 1. Variables ---------- */
+:root {
+  --sea: #0f3d4a;        /* azul Mar Menor */
+  --sea-soft: #1b5a6b;
+  --lemon: #f4c430;      /* limón murciano */
+  --paprika: #d8483b;    /* pimentón (corazón) */
+  --paper: #f3f7f6;
+  --ink: #14262b;
+  --mist: #dce7e6;
+  --white: #ffffff;
+
+  --radius: 18px;
+  --shadow: 0 8px 24px rgba(15, 61, 74, 0.14);
+  --shadow-hover: 0 18px 40px rgba(15, 61, 74, 0.28);
+  /* Curva Bézier personalizada (efecto "rebote" suave) */
+  --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Formularios y estados (ver design.md) */
+  --error: #b3261e;
+  --error-bg: #fbeae8;
+  --success: #1f7a4d;
+  --success-bg: #e4f4ec;
+  --radius-field: 12px;
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+}
+
+/* ---------- 2. Reset básico ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+/* Oculto visualmente pero accesible (lectores de pantalla y teclado) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- 3. Base MÓVIL (< 600px) ---------- */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  font-family: "DM Sans", system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+/* Cabecera */
+body > header {
+  background: var(--sea);
+  color: var(--white);
+  padding: 1.25rem 1rem 1rem;
+}
+
+body > header h1 {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 2.2rem;
+  line-height: 1.1;
+  color: var(--lemon);
+}
+
+body > header p {
+  opacity: 0.85;
+  margin-bottom: 0.75rem;
+}
+
+nav ul {
+  display: flex;
+  gap: 1.25rem;
+}
+
+nav a {
+  text-decoration: none;
+  font-weight: 500;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  border-bottom-color: var(--lemon);
+}
+
+/* Aside: en móvil son "chips" horizontales */
+aside {
+  padding: 1rem 1rem 0;
+}
+
+aside h2 {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+aside ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+aside a {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: var(--mist);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background 0.3s, color 0.3s;
+}
+
+aside a:hover,
+aside a:focus-visible {
+  background: var(--sea);
+  color: var(--lemon);
+}
+
+/* Main y galería: UNA columna con Flexbox */
+main {
+  flex: 1;
+  padding: 1rem;
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ---------- 4. Tarjetas ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--mist);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  scroll-margin-top: 1rem;
+  /* Preparado para la fase JS: la tarjeta "liked" pasará al principio */
+  order: 0;
+  transition:
+    transform 0.45s var(--bounce),
+    box-shadow 0.45s ease,
+    background 0.4s ease,
+    border-color 0.4s ease,
+    color 0.4s ease;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: scale(1.03);
+  box-shadow: var(--shadow-hover);
+}
+
+.card:target {
+  outline: 3px solid var(--lemon);
+  outline-offset: 2px;
+}
+
+.card h2 {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 1.35rem;
+  padding: 0.9rem 1rem 0;
+}
+
+.card__tag {
+  padding: 0 1rem;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/* Imagen + overlay */
+.card figure {
+  position: relative;
+  overflow: hidden;
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: filter 0.45s ease, transform 0.6s var(--bounce);
+}
+
+/* 1) La imagen se oscurece ligeramente */
+.card:hover img,
+.card:focus-within img {
+  filter: brightness(0.55);
+  transform: scale(1.06);
+}
+
+/* Overlay: oculto por defecto */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem;
+  color: var(--white);
+  font-size: 0.95rem;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* 2) Aparece el texto 3) y 4) los iconos */
+.card:hover .overlay,
+.card:focus-within .overlay {
+  opacity: 1;
+}
+
+.overlay__actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+/* Botones circulares con icono (Me gusta y enlace externo) */
+.btn-like,
+.btn-link {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--sea);
+  cursor: pointer;
+  transition: transform 0.3s var(--bounce), background 0.3s;
+}
+
+.btn-like:hover,
+.btn-link:hover,
+.btn-like:focus-visible,
+.btn-link:focus-visible {
+  background: var(--lemon);
+  transform: scale(1.12);
+}
+
+.btn-like svg,
+.btn-link svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --- Preparado para la FASE JS: corazón relleno + tarjeta primera --- */
+.btn-like[aria-pressed="true"] svg {
+  fill: var(--paprika);
+  stroke: var(--paprika);
+}
+
+.card.is-liked {
+  order: -1;
+}
+
+/* ---------- 5. Botón de acción: efecto PERMANENTE ---------- */
+.card__foot {
+  padding: 0.9rem 1rem 1rem;
+  margin-top: auto;
+}
+
+.btn-action {
+  display: inline-block;
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  background: var(--lemon);
+  color: var(--sea);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.3s var(--bounce), background 0.3s, color 0.3s;
+}
+
+.btn-action:hover {
+  transform: scale(1.06);
+}
+
+.btn-action .on {
+  display: none;
+}
+
+/* Estado :checked del checkbox oculto */
+.card__save:checked + .btn-action {
+  background: var(--paprika);
+  color: var(--white);
+}
+
+.card__save:checked + .btn-action .off {
+  display: none;
+}
+
+.card__save:checked + .btn-action .on {
+  display: inline;
+}
+
+/* Foco visible con teclado */
+.card__save:focus-visible + .btn-action {
+  outline: 3px solid var(--sea-soft);
+  outline-offset: 3px;
+}
+
+/* Cambio estético drástico de toda la tarjeta */
+.card:has(.card__save:checked) {
+  background: var(--sea);
+  color: var(--white);
+  border-color: var(--lemon);
+}
+
+.card:has(.card__save:checked) h2 {
+  color: var(--lemon);
+}
+
+/* ---------- 6. Pie ---------- */
+body > footer {
+  background: var(--sea);
+  color: var(--white);
+  padding: 1.25rem 1rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+body > footer p + p {
+  opacity: 0.7;
+}
+
+/* ---------- 7. TABLETA: 600px – 800px ---------- */
+@media (width >= 600px) and (width <= 800px) {
+  /* Grid sencillo de 2 columnas */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  main {
+    padding: 1.5rem;
+  }
+
+  aside {
+    padding: 1.25rem 1.5rem 0;
+  }
+
+  body > header {
+    padding: 1.5rem;
+  }
+}
+
+/* ---------- 8. ESCRITORIO: > 800px ---------- */
+@media (width > 800px) {
+  /* Grid avanzado: cabecera + aside fijo + main + pie */
+  body {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "header header"
+      "aside  main"
+      "footer footer";
+  }
+
+  body > header {
+    grid-area: header;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.5rem 2.5rem;
+  }
+
+  body > header p {
+    margin: 0 auto 0 0;
+  }
+
+  aside {
+    grid-area: aside;
+    align-self: start;
+    position: sticky;
+    top: 1rem;
+    margin: 1.5rem 0 0 1.5rem;
+    padding: 1.25rem;
+    background: var(--white);
+    border: 1px solid var(--mist);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  aside ul {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  aside a {
+    display: block;
+    border-radius: 10px;
+  }
+
+  main {
+    grid-area: main;
+    padding: 1.5rem 2rem 2rem;
+  }
+
+  /* Galería Flexbox fluida */
+  .gallery {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .card {
+    flex: 1 1 240px;
+    max-width: 340px;
+  }
+
+  body > footer {
+    grid-area: footer;
+  }
+}
+
+/* ---------- 9. Accesibilidad: menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+
+  .card:hover,
+  .card:focus-within,
+  .card:hover img,
+  .card:focus-within img {
+    transform: none;
+  }
+}
+
+/* ---------- 10. IMPRESIÓN ---------- */
+@media print {
+  body {
+    display: block;
+    background: #fff;
+    color: #000;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  body > header {
+    display: block;
+    background: #fff;
+    color: #000;
+    padding: 0 0 0.5rem;
+    border-bottom: 2px solid #000;
+  }
+
+  body > header h1 {
+    color: #000;
+  }
+
+  /* Se oculta: menú lateral, navegación y botones de interacción */
+  aside,
+  nav,
+  .user-area,
+  .btn-like,
+  .btn-link,
+  .overlay__actions,
+  .card__foot {
+    display: none !important;
+  }
+
+  main {
+    padding: 1rem 0;
+  }
+
+  .gallery {
+    display: block;
+  }
+
+  .card,
+  .card:has(.card__save:checked) {
+    display: block;
+    margin-bottom: 1rem;
+    background: #fff;
+    color: #000;
+    border: 1px solid #999;
+    box-shadow: none;
+    transform: none;
+    break-inside: avoid;
+  }
+
+  .card h2,
+  .card:has(.card__save:checked) h2 {
+    color: #000;
+  }
+
+  .card img {
+    max-width: 6cm;
+    filter: none;
+    transform: none;
+  }
+
+  /* El texto de la población se muestra bajo la foto, en negro */
+  .overlay {
+    position: static;
+    opacity: 1;
+    color: #000;
+    padding: 0.5rem 1rem;
+  }
+
+  body > footer {
+    background: #fff;
+    color: #000;
+    border-top: 1px solid #000;
+  }
+}
+
+/* ---------- 11. Área de usuario en la cabecera ---------- */
+body > header {
+  position: relative;
+}
+
+.user-area {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.user-area__name {
+  display: none;
+  font-size: 0.9rem;
+}
+
+.user-link {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--sea);
+  cursor: pointer;
+  transition: transform 0.3s var(--bounce), background 0.3s;
+}
+
+.user-link[hidden] {
+  display: none;
+}
+
+.user-link:hover,
+.user-link:focus-visible {
+  background: var(--lemon);
+  transform: scale(1.1);
+}
+
+.user-link svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (width >= 600px) {
+  .user-area__name:not([hidden]) {
+    display: inline;
+  }
+}
+
+@media (width > 800px) {
+  .user-area {
+    position: static;
+  }
+}

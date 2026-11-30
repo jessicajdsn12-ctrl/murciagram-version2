@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>MurciaGram | Inspiración visual de la Región de Murcia</title>
+
+    <meta
+      name="description"
+      content="MurciaGram: galería visual con el patrimonio histórico, natural y gastronómico de los municipios de la Región de Murcia. Lorca, Cartagena, Murcia, Caravaca, Águilas y Cieza."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta
+      name="author"
+      content="Consejería de Turismo de la Región de Murcia"
+    />
+    <meta name="theme-color" content="#0F3D4A" />
+
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="MurciaGram | El Pinterest de la Región de Murcia"
+    />
+    <meta
+      property="og:description"
+      content="Descubre los municipios de Murcia a través de sus mejores imágenes."
+    />
+    <meta
+      property="og:image"
+      content="https://jessicajdsn12-ctrl.github.io/murciagram/assets/img/lorca-desktop.jpg"
+    />
+    <meta
+      property="og:url"
+      content="https://jessicajdsn12-ctrl.github.io/murciagram/"
+    />
+    <meta property="og:locale" content="es_ES" />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍋%3C/text%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header id="inicio">
+      <h1>MurciaGram</h1>
+      <p>Inspiración visual de la Región de Murcia</p>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="user-area">
+        <span class="user-area__name" id="usuario-nombre" hidden></span>
+        <a class="user-link" id="acceso" href="login.html" aria-label="Acceder o registrarse">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg>
+        </a>
+        <button type="button" class="user-link" id="logout" aria-label="Cerrar sesión" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5V3h4M16 17l5-5-5-5M21 12H9" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <aside aria-label="Menú de municipios">
+      <h2>Explora por municipio</h2>
+      <ul>
+        <li><a href="#lorca">Lorca</a></li>
+        <li><a href="#cartagena">Cartagena</a></li>
+        <li><a href="#murcia">Murcia</a></li>
+        <li><a href="#caravaca">Caravaca de la Cruz</a></li>
+        <li><a href="#aguilas">Águilas</a></li>
+        <li><a href="#cieza">Cieza</a></li>
+      </ul>
+    </aside>
+
+    <main id="galeria">
+      <section class="gallery" aria-labelledby="titulo-galeria">
+        <h2 id="titulo-galeria" class="visually-hidden">
+          Municipios para descubrir
+        </h2>
+
+        <article class="card" id="lorca">
+          <figure>
+            <picture>
+              <source
+                media="(width <= 600px)"
+                srcset="assets/img/lorca-mobile.jpg"
+              />
+              <img
+                src="assets/img/lorca-desktop.jpg"
+                alt="Castillo de Lorca sobre la ciudad"
+                width="1000"
+                height="1250"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <figcaption class="overlay">
+              <p>
+                Ciudad barroca coronada por el castillo Fortaleza del Sol y
+                famosa por sus bordados de Semana Santa.
+              </p>
+              <ul class="overlay__actions">
+                <li>
+                  <button
+                    type="button"
+                    class="btn-like"
+                    aria-pressed="false"
+                    aria-label="Me gusta Lorca"
+                    data-municipio="lorca"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2 0 3.5 1.1 4.3 2.5.8-1.4 2.3-2.5 4.3-2.5 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"
+                      />
+                    </svg>
+                  </button>
+                </li>
+                <li>
+                  <a
+                    class="btn-link"
+                    href="https://www.lorca.es"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Web oficial del Ayuntamiento de Lorca (se abre en otra pestaña)"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 17 17 7M9 7h8v8" />
+                    </svg>
+                  </a>
+                </li>
+              </ul>
+            </figcaption>
+          </figure>
+          <h2>Lorca</h2>
+          <p class="card__tag">Patrimonio histórico</p>
+          <footer class="card__foot">
+            <input
+              type="checkbox"
+              id="guardar-lorca"
+              class="card__save visually-hidden"
+            />
+            <label for="guardar-lorca" class="btn-action">
+              <span class="off">Guardar</span><span class="on">Guardado</span>
+            </label>
+          </footer>
+        </article>
+
+        <article class="card" id="cartagena">
+          <figure>
+            <picture>
+              <source
+                media="(width <= 600px)"
+                srcset="assets/img/cartagena-mobile.jpg"
+              />
+              <img
+                src="assets/img/cartagena-desktop.jpg"
+                alt="Puerto y teatro romano de Cartagena"
+                width="1000"
+                height="1250"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <figcaption class="overlay">
+              <p>
+                Puerto de más de 2.000 años con teatro romano, murallas y el
+                submarino de Isaac Peral.
+              </p>
+              <ul class="overlay__actions">
+                <li>
+                  <button
+                    type="button"
+                    class="btn-like"
+                    aria-pressed="false"
+                    aria-label="Me gusta Cartagena"
+                    data-municipio="cartagena"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2 0 3.5 1.1 4.3 2.5.8-1.4 2.3-2.5 4.3-2.5 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"
+                      />
+                    </svg>
+                  </button>
+                </li>
+                <li>
+                  <a
+                    class="btn-link"
+                    href="https://www.cartagena.es"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Web oficial del Ayuntamiento de Cartagena (se abre en otra pestaña)"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 17 17 7M9 7h8v8" />
+                    </svg>
+                  </a>
+                </li>
+              </ul>
+            </figcaption>
+          </figure>
+          <h2>Cartagena</h2>
+          <p class="card__tag">Patrimonio histórico</p>
+          <footer class="card__foot">
+            <input
+              type="checkbox"
+              id="guardar-cartagena"
+              class="card__save visually-hidden"
+            />
+            <label for="guardar-cartagena" class="btn-action">
+              <span class="off">Guardar</span><span class="on">Guardado</span>
+            </label>
+          </footer>
+        </article>
+
+        <article class="card" id="murcia">
+          <figure>
+            <picture>
+              <source
+                media="(width <= 600px)"
+                srcset="assets/img/murcia-mobile.jpg"
+              />
+              <img
+                src="assets/img/murcia-desktop.jpg"
+                alt="Catedral de Murcia junto al río Segura"
+                width="1000"
+                height="1250"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <figcaption class="overlay">
+              <p>
+                Capital de la huerta europea: catedral barroca, tapeo junto al
+                Segura y el mejor zarangollo.
+              </p>
+              <ul class="overlay__actions">
+                <li>
+                  <button
+                    type="button"
+                    class="btn-like"
+                    aria-pressed="false"
+                    aria-label="Me gusta Murcia"
+                    data-municipio="murcia"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2 0 3.5 1.1 4.3 2.5.8-1.4 2.3-2.5 4.3-2.5 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"
+                      />
+                    </svg>
+                  </button>
+                </li>
+                <li>
+                  <a
+                    class="btn-link"
+                    href="https://www.murcia.es"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Web oficial del Ayuntamiento de Murcia (se abre en otra pestaña)"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 17 17 7M9 7h8v8" />
+                    </svg>
+                  </a>
+                </li>
+              </ul>
+            </figcaption>
+          </figure>
+          <h2>Murcia</h2>
+          <p class="card__tag">Gastronomía</p>
+          <footer class="card__foot">
+            <input
+              type="checkbox"
+              id="guardar-murcia"
+              class="card__save visually-hidden"
+            />
+            <label for="guardar-murcia" class="btn-action">
+              <span class="off">Guardar</span><span class="on">Guardado</span>
+            </label>
+          </footer>
+        </article>
+
+        <article class="card" id="caravaca">
+          <figure>
+            <picture>
+              <source
+                media="(width <= 600px)"
+                srcset="assets/img/caravaca-mobile.jpg"
+              />
+              <img
+                src="assets/img/caravaca-desktop.jpg"
+                alt="Santuario de la Vera Cruz en Caravaca de la Cruz"
+                width="1000"
+                height="1250"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <figcaption class="overlay">
+              <p>
+                Ciudad Santa del Año Jubilar, con el Real Alcázar y el Santuario
+                de la Vera Cruz en lo alto.
+              </p>
+              <ul class="overlay__actions">
+                <li>
+                  <button
+                    type="button"
+                    class="btn-like"
+                    aria-pressed="false"
+                    aria-label="Me gusta Caravaca de la Cruz"
+                    data-municipio="caravaca"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2 0 3.5 1.1 4.3 2.5.8-1.4 2.3-2.5 4.3-2.5 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"
+                      />
+                    </svg>
+                  </button>
+                </li>
+                <li>
+                  <a
+                    class="btn-link"
+                    href="https://www.caravaca.org"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Web oficial del Ayuntamiento de Caravaca de la Cruz (se abre en otra pestaña)"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 17 17 7M9 7h8v8" />
+                    </svg>
+                  </a>
+                </li>
+              </ul>
+            </figcaption>
+          </figure>
+          <h2>Caravaca de la Cruz</h2>
+          <p class="card__tag">Patrimonio histórico</p>
+          <footer class="card__foot">
+            <input
+              type="checkbox"
+              id="guardar-caravaca"
+              class="card__save visually-hidden"
+            />
+            <label for="guardar-caravaca" class="btn-action">
+              <span class="off">Guardar</span><span class="on">Guardado</span>
+            </label>
+          </footer>
+        </article>
+
+        <article class="card" id="aguilas">
+          <figure>
+            <picture>
+              <source
+                media="(width <= 600px)"
+                srcset="assets/img/aguilas-mobile.jpg"
+              />
+              <img
+                src="assets/img/aguilas-desktop.jpg"
+                alt="Cala de aguas turquesas en Águilas"
+                width="1000"
+                height="1250"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <figcaption class="overlay">
+              <p>
+                Calas de aguas turquesas, el castillo de San Juan de las Águilas
+                y un carnaval de fama internacional.
+              </p>
+              <ul class="overlay__actions">
+                <li>
+                  <button
+                    type="button"
+                    class="btn-like"
+                    aria-pressed="false"
+                    aria-label="Me gusta Águilas"
+                    data-municipio="aguilas"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2 0 3.5 1.1 4.3 2.5.8-1.4 2.3-2.5 4.3-2.5 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"
+                      />
+                    </svg>
+                  </button>
+                </li>
+                <li>
+                  <a
+                    class="btn-link"
+                    href="https://www.aguilas.es"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Web oficial del Ayuntamiento de Águilas (se abre en otra pestaña)"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 17 17 7M9 7h8v8" />
+                    </svg>
+                  </a>
+                </li>
+              </ul>
+            </figcaption>
+          </figure>
+          <h2>Águilas</h2>
+          <p class="card__tag">Naturaleza</p>
+          <footer class="card__foot">
+            <input
+              type="checkbox"
+              id="guardar-aguilas"
+              class="card__save visually-hidden"
+            />
+            <label for="guardar-aguilas" class="btn-action">
+              <span class="off">Guardar</span><span class="on">Guardado</span>
+            </label>
+          </footer>
+        </article>
+
+        <article class="card" id="cieza">
+          <figure>
+            <picture>
+              <source
+                media="(width <= 600px)"
+                srcset="assets/img/cieza-mobile.jpg"
+              />
+              <img
+                src="assets/img/cieza-desktop.jpg"
+                alt="Campos de frutales en flor en Cieza"
+                width="1000"
+                height="1250"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <figcaption class="overlay">
+              <p>
+                Valle del Segura teñido de rosa cada primavera con la floración,
+                y el yacimiento islámico de Siyâsa.
+              </p>
+              <ul class="overlay__actions">
+                <li>
+                  <button
+                    type="button"
+                    class="btn-like"
+                    aria-pressed="false"
+                    aria-label="Me gusta Cieza"
+                    data-municipio="cieza"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2 0 3.5 1.1 4.3 2.5.8-1.4 2.3-2.5 4.3-2.5 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"
+                      />
+                    </svg>
+                  </button>
+                </li>
+                <li>
+                  <a
+                    class="btn-link"
+                    href="https://www.cieza.es"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Web oficial del Ayuntamiento de Cieza (se abre en otra pestaña)"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 17 17 7M9 7h8v8" />
+                    </svg>
+                  </a>
+                </li>
+              </ul>
+            </figcaption>
+          </figure>
+          <h2>Cieza</h2>
+          <p class="card__tag">Naturaleza</p>
+          <footer class="card__foot">
+            <input
+              type="checkbox"
+              id="guardar-cieza"
+              class="card__save visually-hidden"
+            />
+            <label for="guardar-cieza" class="btn-action">
+              <span class="off">Guardar</span><span class="on">Guardado</span>
+            </label>
+          </footer>
+        </article>
+      </section>
+    </main>
+
+    <footer id="contacto">
+      <p>© 2026 MurciaGram · Consejería de Turismo de la Región de Murcia</p>
+      <p>Fotografías: Unsplash y Pixabay</p>
+    </footer>
+    <script src="js/likes.js" defer></script>
+    <script type="module" src="js/sesion.js"></script>
+  </body>
+</html>

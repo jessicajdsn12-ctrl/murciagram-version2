@@ -1,0 +1,49 @@
+rules_version = '2';
+
+// Pega este contenido en Firebase Console → Firestore Database → Reglas → Publicar.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function esPropietario(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Perfil del usuario: solo el propio usuario puede crearlo y leerlo.
+    match /usuarios/{uid} {
+      allow create: if esPropietario(uid)
+        && request.resource.data.keys().hasAll(
+             ['nombre', 'apellidos', 'email', 'fechaNacimiento', 'direccion',
+              'codigoPostal', 'localidad', 'aceptaPrivacidad', 'creadoEn'])
+        && request.resource.data.keys().hasOnly(
+             ['nombre', 'apellidos', 'email', 'fechaNacimiento', 'direccion',
+              'codigoPostal', 'localidad', 'telefono', 'aceptaPrivacidad', 'creadoEn'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.aceptaPrivacidad == true
+        && request.resource.data.creadoEn == request.time
+        && request.resource.data.nombre is string
+        && request.resource.data.nombre.size() > 0
+        && request.resource.data.nombre.size() <= 50
+        && request.resource.data.apellidos is string
+        && request.resource.data.apellidos.size() > 0
+        && request.resource.data.apellidos.size() <= 80
+        && request.resource.data.direccion.size() <= 120;
+
+      allow read: if esPropietario(uid);
+      allow update, delete: if false;
+
+      // Historial de accesos: solo se pueden añadir con la hora del servidor.
+      match /accesos/{accesoId} {
+        allow create: if esPropietario(uid)
+          && request.resource.data.keys().hasOnly(['fecha'])
+          && request.resource.data.fecha == request.time;
+        allow read: if esPropietario(uid);
+        allow update, delete: if false;
+      }
+    }
+
+    // Todo lo demás, denegado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,373 @@
+/* =========================================================
+   MurciaGram · Formularios de registro y login
+   Usa los tokens de style.css (ver design.md). Mobile-first.
+   ========================================================= */
+
+/* Las páginas de acceso no llevan aside: una sola columna */
+body > header h1 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (width > 800px) {
+  body.pagina-acceso {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+  }
+}
+
+/* ---------- Tarjeta del formulario ---------- */
+.form-card {
+  width: 100%;
+  max-width: 440px;
+  margin: 1rem auto 2rem;
+  padding: 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--mist);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.form-card--ancho {
+  max-width: 640px;
+}
+
+.form-card h2 {
+  margin-bottom: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--sea);
+}
+
+.form-card__intro {
+  margin-bottom: 1.5rem;
+  opacity: 0.75;
+}
+
+@media (width >= 600px) {
+  .form-card {
+    padding: 2rem;
+  }
+
+  .form-card h2 {
+    font-size: 1.75rem;
+  }
+}
+
+/* ---------- Campos ---------- */
+.field {
+  margin-bottom: 1.25rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.field__control {
+  position: relative;
+}
+
+.field__icon {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--sea);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.field input:not([type="checkbox"]) {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem 0.75rem 2.75rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--white);
+  border: 1.5px solid var(--mist);
+  border-radius: var(--radius-field);
+  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.field__control--toggle input {
+  padding-right: 3.5rem !important;
+}
+
+.field input::placeholder {
+  color: rgb(20 38 43 / 0.5);
+}
+
+.field input:not([type="checkbox"]):hover {
+  border-color: var(--sea-soft);
+}
+
+.field input:not([type="checkbox"]):focus-visible {
+  outline: none;
+  border-color: var(--sea);
+  box-shadow: 0 0 0 3px var(--lemon);
+}
+
+.field input[aria-invalid="true"]:not([type="checkbox"]) {
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+
+.field input:disabled {
+  background: var(--mist);
+  color: rgb(20 38 43 / 0.5);
+  cursor: not-allowed;
+}
+
+.field__help {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: rgb(20 38 43 / 0.7);
+}
+
+.field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--error);
+}
+
+.field__error:empty {
+  display: none;
+}
+
+.field__error:not(:empty)::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 0.1rem;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 7v6M12 17h.01'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 7v6M12 17h.01'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Dos campos por fila a partir de tableta */
+.form-row {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (width >= 600px) {
+  .form-row {
+    flex-direction: row;
+    gap: 1rem;
+  }
+
+  .form-row .field {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+/* ---------- Mostrar / ocultar contraseña ---------- */
+.toggle-password {
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sea);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.toggle-password:hover {
+  background: var(--mist);
+}
+
+.toggle-password:focus-visible {
+  outline: 3px solid var(--sea-soft);
+  outline-offset: 2px;
+}
+
+.toggle-password svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.toggle-password .icon-off,
+.toggle-password[aria-pressed="true"] .icon-on {
+  display: none;
+}
+
+.toggle-password[aria-pressed="true"] .icon-off {
+  display: block;
+}
+
+/* ---------- Casilla de privacidad ---------- */
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.check input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0.1rem 0 0;
+  accent-color: var(--sea);
+}
+
+.check input:focus-visible {
+  outline: 3px solid var(--sea-soft);
+  outline-offset: 2px;
+}
+
+.check label {
+  margin: 0;
+  font-weight: 400;
+}
+
+.privacy-info {
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  background: var(--paper);
+  border: 1px solid var(--mist);
+  border-radius: var(--radius-field);
+}
+
+.privacy-info summary {
+  font-weight: 700;
+  color: var(--sea);
+  cursor: pointer;
+}
+
+.privacy-info summary:focus-visible {
+  outline: 3px solid var(--sea-soft);
+  outline-offset: 3px;
+}
+
+.privacy-info dl {
+  margin: 0.75rem 0 0;
+}
+
+.privacy-info dt {
+  margin-top: 0.5rem;
+  font-weight: 700;
+}
+
+.privacy-info dd {
+  margin: 0;
+}
+
+/* ---------- Botón principal ---------- */
+.btn-primary {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lemon);
+  color: var(--sea);
+  font: 700 1rem var(--font-body);
+  cursor: pointer;
+  transition: transform 0.3s var(--bounce), background 0.3s, color 0.3s;
+}
+
+.btn-primary:hover {
+  transform: scale(1.03);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-primary:focus-visible {
+  outline: 3px solid var(--sea-soft);
+  outline-offset: 3px;
+}
+
+.btn-primary:disabled {
+  background: var(--mist);
+  color: rgb(20 38 43 / 0.5);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------- Avisos generales ---------- */
+.alert {
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  border-left: 4px solid;
+  border-radius: var(--radius-field);
+}
+
+.alert[hidden] {
+  display: none;
+}
+
+.alert--error {
+  color: var(--error);
+  background: var(--error-bg);
+}
+
+.alert--success {
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+/* ---------- Enlace entre registro y login ---------- */
+.form-switch {
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+.form-switch a {
+  color: var(--sea);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid var(--lemon);
+  transition: background 0.3s;
+}
+
+.form-switch a:hover,
+.form-switch a:focus-visible {
+  background: var(--lemon);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary:hover,
+  .btn-primary:active {
+    transform: none;
+  }
+}
+
+@media print {
+  .form-card {
+    display: none;
+  }
+}

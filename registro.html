@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crear cuenta | MurciaGram</title>
+    <meta name="description" content="Regístrate en MurciaGram para guardar tus municipios favoritos de la Región de Murcia." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0F3D4A" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍋%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/formularios.css" />
+  </head>
+
+  <body class="pagina-acceso">
+    <header id="inicio">
+      <h1><a href="index.html">MurciaGram</a></h1>
+      <p>Inspiración visual de la Región de Murcia</p>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="index.html#galeria">Galería</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="user-area">
+        <span class="user-area__name" id="usuario-nombre" hidden></span>
+        <a class="user-link" id="acceso" href="login.html" aria-label="Acceder o registrarse">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg>
+        </a>
+        <button type="button" class="user-link" id="logout" aria-label="Cerrar sesión" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5V3h4M16 17l5-5-5-5M21 12H9" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="form-card form-card--ancho" aria-labelledby="titulo-registro">
+        <h2 id="titulo-registro">Crea tu cuenta</h2>
+        <p class="form-card__intro">Guarda tus municipios favoritos de la Región de Murcia. Los campos con * son obligatorios.</p>
+
+        <div id="aviso" class="alert alert--error" role="alert" hidden></div>
+
+        <form id="form-registro" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="nombre">Nombre *</label>
+              <div class="field__control">
+                <svg class="field__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg>
+                <input id="nombre" name="nombre" type="text" autocomplete="given-name" placeholder="Lucía" required minlength="2" maxlength="50" aria-describedby="nombre-error" />
+              </div>
+              <p class="field__error" id="nombre-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="apellidos">Apellidos *</label>
+              <div class="field__control">
+                <svg class="field__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg>
+                <input id="apellidos" name="apellidos" type="text" autocomplete="family-name" placeholder="García Martínez" required minlength="2" maxlength="80" aria-describedby="apellidos-error" />
+              </div>
+              <p class="field__error" id="apellidos-error" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Correo electrónico * <span class="visually-hidden">(será tu identificador)</span></label>
+            <div class="field__control">
+              <svg class="field__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="nombre@dominio.es" required aria-describedby="email-help email-error" />
+            </div>
+            <p class="field__help" id="email-help">Será tu identificador para iniciar sesión.</p>
+            <p class="field__error" id="email-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="fechaNacimiento">Fecha de nacimiento *</label>
+            <div class="field__control">
+              <svg class="field__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
+              <input id="fechaNacimiento" name="fechaNacimiento" type="date" autocomplete="bday" required aria-describedby="fechaNacimiento-error" />
+            </div>
+            <p class="field__error" id="fechaNacimiento-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="password">Contraseña *</label>
+              <div class="field__control field__control--toggle">
+                <svg class="field__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+                <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" required minlength="8" aria-describedby="password-help password-error" />
+                <button type="button" class="toggle-password" data-toggle-password="password" aria-label="Mostrar contraseña" aria-pressed="false">
+                  <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
+                  <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4M6.5 6.6C3.6 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 4.2-.9M9.9 9.9a3 3 0 0 0 4.2 4.2" /></svg>
+                </button>
+              </div>
+              <p class="field__help" id="password-help">Mínimo 8 caracteres, con letras y números.</p>
+              <p class="field__error" id="password-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="password2">Repite la contraseña *</label>
+              <div class="field__control field__control--toggle">
+                <svg class="field__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+                <input id="password2" name="password2" type="password" autocomplete="new-password" placeholder="Repite la contraseña" required aria-describedby="password2-error" />
+                <button type="button" class="toggle-password" data-toggle-password="password2" aria-label="Mostrar contraseña" aria-pressed="false">
+                  <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
+                  <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4M6.5 6.6C3.6 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 4.2-.9M9.9 9.9a3 3 0 0 0 4.2 4.2" /></svg>
+                </button>
+              </div>
+              <p class="field__error" id="password2-error" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="direccion">Dirección postal *</label>
+            <div class="field__control">
+              <svg class="field__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10" /></svg>
+              <input id="direccion" name="direccion" type="text" autocomplete="street-address" placeholder="Calle Mayor, 12, 2.º B" required minlength="5" maxlength="120" aria-describedby="direccion-error" />
+            </div>
+            <p class="field__error" id="direccion-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="codigoPostal">Código postal *</label>
+              <div class="field__control">
+                <svg class="field__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                <input id="codigoPostal" name="codigoPostal" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="30001" required maxlength="5" pattern="[0-9]{5}" aria-describedby="codigoPostal-error" />
+              </div>
+              <p class="field__error" id="codigoPostal-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="localidad">Localidad *</label>
+              <div class="field__control">
+                <svg class="field__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                <input id="localidad" name="localidad" type="text" autocomplete="address-level2" placeholder="Murcia" required minlength="2" maxlength="60" aria-describedby="localidad-error" />
+              </div>
+              <p class="field__error" id="localidad-error" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="telefono">Teléfono móvil (opcional)</label>
+            <div class="field__control">
+              <svg class="field__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg>
+              <input id="telefono" name="telefono" type="tel" autocomplete="tel-national" placeholder="600123456" maxlength="13" aria-describedby="telefono-error" />
+            </div>
+            <p class="field__error" id="telefono-error" aria-live="polite"></p>
+          </div>
+
+          <details class="privacy-info">
+            <summary>Información sobre protección de datos</summary>
+            <dl>
+              <dt>Responsable</dt>
+              <dd>MurciaGram (proyecto educativo). Contacto: jessica.jds12@gmail.com</dd>
+              <dt>Finalidad</dt>
+              <dd>Crear y gestionar tu cuenta, permitir el acceso y guardar tus preferencias. También se registra la fecha y hora de cada acceso por seguridad.</dd>
+              <dt>Base jurídica</dt>
+              <dd>Tu consentimiento (art. 6.1.a RGPD). Edad mínima: 14 años (LOPDGDD, art. 7).</dd>
+              <dt>Destinatarios</dt>
+              <dd>Google Firebase (Authentication y Firestore) como encargado del tratamiento. No se ceden datos a otros terceros.</dd>
+              <dt>Conservación</dt>
+              <dd>Mientras mantengas tu cuenta. Puedes pedir su eliminación en cualquier momento.</dd>
+              <dt>Derechos</dt>
+              <dd>Acceso, rectificación, supresión, oposición, limitación y portabilidad, escribiendo al contacto indicado. Si lo consideras necesario, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</dd>
+            </dl>
+          </details>
+
+          <div class="field">
+            <div class="check">
+              <input id="privacidad" name="privacidad" type="checkbox" required aria-describedby="privacidad-error" />
+              <label for="privacidad">He leído la información sobre protección de datos y acepto el tratamiento de mis datos personales. *</label>
+            </div>
+            <p class="field__error" id="privacidad-error" aria-live="polite"></p>
+          </div>
+
+          <button type="submit" class="btn-primary">Crear cuenta</button>
+        </form>
+
+        <p class="form-switch">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+      </section>
+    </main>
+
+    <footer id="contacto">
+      <p>© 2026 MurciaGram · Consejería de Turismo de la Región de Murcia</p>
+      <p>Fotografías: Unsplash y Pixabay</p>
+    </footer>
+
+    <script src="js/password-toggle.js" defer></script>
+    <script type="module" src="js/sesion.js"></script>
+    <script type="module" src="js/registro.js"></script>
+  </body>
+</html>
